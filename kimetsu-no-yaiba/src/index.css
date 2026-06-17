@@ -1,0 +1,309 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Share+Tech+Mono&display=swap');
+@import "tailwindcss";
+
+/* ─── Design Tokens ─────────────────────────────────────────────── */
+:root {
+  /* Core palette — pulled from the anime's visual DNA */
+  --crimson:        #C1121F;   /* Muzan / blood / Nichirin glow     */
+  --crimson-bright: #FF2236;   /* Active glow, hover states         */
+  --crimson-dim:    #7A0C14;   /* Muted accents, borders            */
+
+  --gold:           #D4A017;   /* Hinokami Kagura / sun breathing   */
+  --gold-bright:    #F5C842;   /* Rengoku flame highlight           */
+  --gold-dim:       #8A6410;   /* Subtle flame tones                */
+
+  --water:          #4A9FBF;   /* Water Breathing / Tanjiro         */
+  --water-bright:   #7DD4F0;   /* Water dragon shimmer              */
+  --water-dim:      #1E5A70;   /* Deep water shadow                 */
+
+  --thunder:        #E8C840;   /* Thunder Breathing / Zenitsu       */
+
+  --ink:            #0A0A0F;   /* Deepest background (near-black)   */
+  --ink2:           #100F18;   /* Slightly lighter bg layer         */
+  --ink3:           #1A1826;   /* Card / surface background         */
+  --ink4:           #252340;   /* Elevated surface                  */
+
+  --stone:          #3D3B5A;   /* Mid-tone neutral                  */
+  --fog:            #6B6888;   /* Muted text / labels               */
+
+  --parchment:      #EDE5D0;   /* Primary text — aged paper warmth  */
+  --parchment-dim:  #9E9480;   /* Body text, secondary              */
+
+  --glow-crimson:   rgba(193, 18, 31, 0.45);
+  --glow-gold:      rgba(212, 160, 23, 0.45);
+  --glow-water:     rgba(74, 159, 191, 0.35);
+  --glow-thunder:   rgba(232, 200, 64, 0.40);
+
+  /* Typography scale */
+  --font-display: 'Cinzel', serif;
+  --font-body:    'Crimson Text', serif;
+  --font-mono:    'Share Tech Mono', monospace;
+
+  /* Spacing / layout */
+  --section-pad: clamp(5rem, 10vw, 9rem);
+  --container:   min(1200px, 92vw);
+
+  /* Scroll progress bar color */
+  --progress-color: var(--crimson);
+}
+
+/* ─── Reset & Base ──────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--ink);
+  color: var(--parchment);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.75;
+  overflow-x: hidden;
+  cursor: none; /* Custom cursor takes over */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Custom Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb {
+  background: var(--crimson-dim);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--crimson); }
+
+/* ─── Typography ────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+}
+
+p {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--parchment-dim);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ─── Utility Classes ───────────────────────────────────────────── */
+.container {
+  width: var(--container);
+  margin-inline: auto;
+}
+
+.section-pad {
+  padding-block: var(--section-pad);
+}
+
+/* Text treatments */
+.text-outline {
+  -webkit-text-stroke: 1.5px var(--crimson);
+  color: transparent;
+}
+
+.text-glow-crimson {
+  text-shadow:
+    0 0 20px var(--glow-crimson),
+    0 0 60px var(--glow-crimson),
+    0 0 100px rgba(193, 18, 31, 0.2);
+}
+
+.text-glow-gold {
+  text-shadow:
+    0 0 20px var(--glow-gold),
+    0 0 60px var(--glow-gold);
+}
+
+.text-glow-water {
+  text-shadow:
+    0 0 20px var(--glow-water),
+    0 0 60px var(--glow-water);
+}
+
+/* Eyebrow tag */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.eyebrow::before,
+.eyebrow::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--crimson);
+  opacity: 0.7;
+}
+
+/* Divider — ink brush stroke style */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--stone), transparent);
+  opacity: 0.4;
+}
+
+/* Glow border */
+.glow-border-crimson {
+  border: 1px solid var(--crimson-dim);
+  box-shadow: 0 0 20px var(--glow-crimson), inset 0 0 20px rgba(193,18,31,0.05);
+}
+
+/* Card base */
+.card {
+  background: var(--ink3);
+  border: 1px solid var(--stone);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+.card:hover {
+  border-color: var(--crimson-dim);
+}
+
+/* ─── Scroll Progress Bar ───────────────────────────────────────── */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--crimson), var(--gold));
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 9999;
+}
+
+/* ─── Keyframes ─────────────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1; }
+}
+
+@keyframes ember-drift {
+  0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.6; }
+  100% { transform: translateY(-120vh) translateX(var(--drift-x, 40px)) scale(0.3); opacity: 0; }
+}
+
+@keyframes water-flow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes ink-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0% 0 0); }
+}
+
+@keyframes slash {
+  0%   { transform: scaleX(0) rotate(-2deg); opacity: 0; }
+  50%  { opacity: 1; }
+  100% { transform: scaleX(1) rotate(-2deg); opacity: 0; }
+}
+
+@keyframes scanline {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* ─── Cursor ─────────────────────────────────────────────────────── */
+#cursor-dot,
+#cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 99999;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+#cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--crimson);
+}
+
+#cursor-ring {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--crimson);
+  opacity: 0.6;
+  transition: transform 0.08s ease, width 0.25s ease, height 0.25s ease, opacity 0.25s ease;
+}
+
+#cursor-ring.expanded {
+  width: 52px;
+  height: 52px;
+  opacity: 0.35;
+}
+
+/* ─── Particle Canvas ────────────────────────────────────────────── */
+.particle-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ─── Japanese pattern overlay ──────────────────────────────────── */
+.seigaiha-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image:
+    radial-gradient(circle at 50% 0%, transparent 60%, var(--crimson) 60.5%, transparent 61%),
+    radial-gradient(circle at 0% 50%, transparent 60%, var(--stone) 60.5%, transparent 61%);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+/* ─── Breathing style accent colors (used in Breathing section) ─── */
+.breath-water   { --breath-color: var(--water);   --breath-glow: var(--glow-water);   }
+.breath-flame   { --breath-color: var(--gold);    --breath-glow: var(--glow-gold);    }
+.breath-thunder { --breath-color: var(--thunder); --breath-glow: var(--glow-thunder); }
+.breath-beast   { --breath-color: #8B5E3C;        --breath-glow: rgba(139,94,60,0.4); }
+.breath-mist    { --breath-color: #B0C4D8;        --breath-glow: rgba(176,196,216,0.35);}
+.breath-sun     { --breath-color: var(--gold-bright); --breath-glow: var(--glow-gold); }
+
+/* ─── Responsive baseline ────────────────────────────────────────── */
+@media (max-width: 768px) {
+  body { font-size: 16px; cursor: auto; }
+  #cursor-dot, #cursor-ring { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
